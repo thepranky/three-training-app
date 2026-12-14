@@ -12,10 +12,12 @@ import { WeekStrip } from '../../components/WeekStrip';
 import { WorkoutShape } from '../../components/WorkoutShape';
 import { DataNote, LoadState } from '../../components/DataNote';
 import type { ActivityType, Prediction, Recovery, Session } from '../../data/types';
+import { useTodaysPhoto } from '../../data/photo';
 import { usePlan } from '../../data/usePlan';
 import { linePoints } from '../../lib/chart';
 import { addDays, daysBetween, formatDayShort, mondayOf, monthName, toIsoDate, weekdayLetter } from '../../lib/dates';
 import { formatDuration, formatRaceTime, formatSleep, formatWeeklyChange, goalProgress } from '../../lib/format';
+import { photoSubject } from '../../lib/photo';
 import { daysToRace, goalFor, phaseOn, sessionMinutes, trainingOn, weeklyPredictionChange } from '../../lib/plan';
 import { goalDates, goalMonth } from '../../lib/season';
 import { buildWeek, weekCount } from '../../lib/week';
@@ -42,6 +44,9 @@ function todayRange(today: string) {
   return { from, to: addDays(monday, 13) };
 }
 
+/** Small text straight on the photo, readable when the photo behind it is bright. */
+const overPhoto = { textShadowColor: 'rgba(0,0,0,0.8)', textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 } };
+
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 export default function TodayScreen() {
@@ -49,10 +54,12 @@ export default function TodayScreen() {
   const { from, to } = todayRange(today);
   const state = usePlan(from, to, 'today');
   const data = state.data;
+  const subject = data && photoSubject(today, data.sessions, data.activityTypes);
+  useTodaysPhoto(subject);
 
   if (!data) {
     return (
-      <Screen photo="sport">
+      <Screen photo="sport" photoSubject={subject}>
         <LoadState state={state} />
       </Screen>
     );
@@ -68,7 +75,7 @@ export default function TodayScreen() {
   const recovery = data.recovery.filter((r) => r.date <= today && r.date > addDays(today, -7));
 
   return (
-    <Screen photo="sport">
+    <Screen photo="sport" photoSubject={subject}>
       <DataNote state={state} />
       {/* Date, phase and race countdown over the photo */}
       <View style={{ marginBottom: 120, gap: 2 }}>
@@ -83,7 +90,7 @@ export default function TodayScreen() {
             <AppText variant="displayXl" tabular accessibilityLabel={`${days} days to ${race.name}`}>
               {days}
             </AppText>
-            <AppText variant="body" tone="muted" aria-hidden>
+            <AppText variant="body" style={overPhoto} aria-hidden>
               {'days to\n'}
               {race.name}
             </AppText>

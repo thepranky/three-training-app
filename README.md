@@ -92,6 +92,18 @@ npx eas-cli@latest build --profile development --platform ios
 
 Install the build from the link EAS gives you, then run `npx expo start` on the Mac and open the app on the phone; it connects to the dev server over the same Wi-Fi.
 
+## Background photos
+
+`assets/photos/` holds three black-and-white photos each for swim, bike, run, strength and rest, numbered as the app shows them. Today shows one for that day's session (classes that mix sports count as strength), and moves to the next each time the app is reopened (`src/lib/photo.ts`, `src/data/photo.ts`). Plan, Progress and Log show the same photo blurred and darker. Each is 1170 x 1560, framed so its subject sits above Today's first card.
+
+They're cropped and turned black and white from photos on Unsplash, under the [Unsplash licence](https://unsplash.com/license). By Unsplash username:
+
+- **Swim:** [oscarsalgado](https://unsplash.com/photos/qZo6stmBpuY), [markusspiske](https://unsplash.com/photos/XcvocqxlQ-A), [toddquackenbush](https://unsplash.com/photos/E9PJO_vL3E8)
+- **Bike:** [gogo_atx](https://unsplash.com/photos/OlSIZV0AeAw), [kirsten_frank](https://unsplash.com/photos/EWdxx8m1uh4), [maxwbender](https://unsplash.com/photos/YOk0D5sz3e4)
+- **Run:** [jor9en](https://unsplash.com/photos/BomU_atAAKQ), [pierreantoinef](https://unsplash.com/photos/W2pBsQaT6FQ), [matreding](https://unsplash.com/photos/MiRyAuFhepg)
+- **Strength:** [wolfart32](https://unsplash.com/photos/78E-sY8mVsM), [reddfrancisco](https://unsplash.com/photos/t9DxAo7VOCg), [mehedi012](https://unsplash.com/photos/zQFDkw30nQ0)
+- **Rest:** [redzeppelin](https://unsplash.com/photos/Xed5NXffYX4), [hoachld](https://unsplash.com/photos/5DJqsjAYlmk), [elegeo](https://unsplash.com/photos/jjHK9SxF_bo)
+
 ## Apple Health
 
 Workouts come from Apple Health (read only), through `@kingstinct/react-native-healthkit`. It needs a build on the iPhone, as above; in the browser and Expo Go, Apple Health reads as "Not on this device".
